@@ -111,7 +111,8 @@ LlamaIndex在指定文件夹中保存向量索引和元数据时生成的核心�
 
 # IV. FlashRAG上手
 FlashRAG [[github](https://github.com/RUC-NLPIR/FlashRAG/)] 是一个用于复现和开发检索增强生成（RAG）研究的Python工具包。其中包括36个预处理的基准RAG数据集和17种RAG算法。下面介绍使用FlashRAG进行index构建与RAG生成的工程实现。
-IV.1 FlashRAG构建索引
+
+## IV.1 FlashRAG构建索引
 1. 将语料库整理成以下格式的jsonl文件
 ```json
 {"id": "0", "contents": "..."}
