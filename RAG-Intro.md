@@ -13,13 +13,12 @@ RAG 主要用于解决大语言模型知识封闭和记忆有限的问题。传�
 
 # II. RAG工作流程
 RAG的工作流本质上是向 LLM 提问一个问题时，RAG 从**数据库中检索相关信息**，并将检索到的信息和问题**注入到 LLM 提示**中，LLM 最后给出答案。以图1为例，对于用户提出的问题 (User Query)，RAG先将其向量化得到Query Vector，接着在向量数据库 (Vector Database) 中寻找相关的数据 (Relevant Data)，接着构建一个含有用户原始问题与相关数据的prompt送入LLM，得到生成回答。
-<img width="2180" height="1124" alt="图1: RAG简要工作流" src="https://github.com/user-attachments/assets/71010df5-0ba2-4abf-8f75-15ebfe3e877b" />
+![图1: RAG简要工作流](https://github.com/TorwnexialX/RAG_learning/blob/main/RAG_images/image%201.png)
 要完成以上工作，需要进行以下几步工作：(1)文档向量化与存储；(2)查询检索；(3)文本生成；(4)测评
 
 ## II.1 文档向量化与存储 (Embedding and Store)
 因为Embedding model的上下文有篇幅限制，所以文档在向量化之前需要对其**先进行分块(chunking)**，使得文档被分为多个相对短的块后**再进行向量化**，这也能更好的提升搜索的精度与准确性。分块的方法也有多种，比如按字数分块，按句按段分块等，来把文档分割至合适大小。具体流程如图2所示，分块后处理得到的数据向量被**统一存储在向量数据库**中（以{vector: source data}格式存储），供之后检索阶段使用。
-<img width="3973" height="1998" alt="图2: 文档向量化与存储 流程" src="https://github.com/user-attachments/assets/25ae22cb-41b9-4c1c-a550-cc0baedb5314" />
-
+![图2: 文档向量化与存储 流程](https://github.com/TorwnexialX/RAG_learning/blob/main/RAG_images/image%202.png)
 
 
 II.2 查询检索 (Indexing and Retrieval)
